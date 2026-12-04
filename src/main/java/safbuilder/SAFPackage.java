@@ -428,15 +428,8 @@ class SAFPackage {
      * @return The filename with no path or slashes.
      */
     private String getFilenameName(String filenameWithPath) {
-        if (filenameWithPath.contains("\\")) {
-            String[] pathSegments = filenameWithPath.split("\\");
-            return pathSegments[pathSegments.length - 1];
-        } else if (filenameWithPath.contains("/")) {
-            String[] pathSegments = filenameWithPath.split("/");
-            return pathSegments[pathSegments.length - 1];
-        } else {
-            return filenameWithPath;
-        }
+        int lastSeparator = Math.max(filenameWithPath.lastIndexOf('/'), filenameWithPath.lastIndexOf('\\'));
+        return filenameWithPath.substring(lastSeparator + 1);
     }
 
     /**

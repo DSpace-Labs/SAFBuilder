@@ -36,8 +36,8 @@ usage: SAFBuilder
  -c,--csv <arg>   Filename with path of the CSV spreadsheet. This must be
                   in the same directory as the content files
  -h,--help        Display the Help
- -o,--output-name (optional) Custom folder name for the output directory. Default: "SimpleArchiveFormat"
- -z,--zip         (optional) ZIP the output
+ -o,--output-name (optional) Name the output directory and ZIP (default: SimpleArchiveFormat)
+ -z,--zip         (optional) Create a ZIP named after the output directory
  ```
 
 
@@ -51,7 +51,8 @@ A spreadsheet (.csv) with the following columns:
 
 Output
 ------
-The output is a directory "SimpleArchiveFormat" in the same directory as the CSV. If you specify to have a ZIP file created, it is in the same directory as the CSV, and will be named SimpleArchiveFormat.zip
+The output directory is created next to the CSV and defaults to `SimpleArchiveFormat`. Use `-o` to change its name. With `-z`, SAFBuilder also creates a ZIP next to the CSV using the same name plus `.zip`. For example, `-o "December batch" -z` creates `December batch/` and `December batch.zip`.
+
 ```
 SimpleArchiveFormat/
   item_000/

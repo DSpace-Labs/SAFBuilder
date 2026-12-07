@@ -13,8 +13,9 @@ public class BatchProcess {
         options.addOption("h", "help", false, "Display the Help");
         options.addOption("m", "manifest", false, "Initialize a spreadsheet, a manifest listing all of the files in the directory, you must specify a CSV for -c ");
         options.addOption("s", "symbolicLink", false, "Set a Symbolic Link for bitstreams (instead of copying them)");
-        options.addOption("z", "zip", false, "(optional) ZIP the output");
-        options.addOption("o", "output-name", true, "(optional) Name the output file");
+        options.addOption("z", "zip", false, "(optional) Create a ZIP named after the output directory");
+        options.addOption("o", "output-name", true, "(optional) Name the output directory and ZIP (default: SimpleArchiveFormat)");
+
 
         CommandLine commandLine = parser.parse(options, args);
 

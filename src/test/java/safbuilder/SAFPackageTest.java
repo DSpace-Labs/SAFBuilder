@@ -9,6 +9,8 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.UUID;
+import java.util.zip.ZipFile;
 
 /**
  * Unit test for simple App.
@@ -50,6 +52,25 @@ public class SAFPackageTest extends TestCase {
         generateSampleAndAssertCreated(safPackage, outputDirectory);
     }
 
+    public void testCustomOutputNameAlsoNamesZip() throws Exception {
+        Path directory = Paths.get("src", "sample_data").toAbsolutePath();
+        Path csv = directory.resolve("AAA_batch-metadata.csv");
+        String outputName = "SAF test " + UUID.randomUUID();
+        Path output = directory.resolve(outputName);
+        Path archive = directory.resolve(outputName + ".zip");
+        try {
+            BatchProcess.main(new String[]{"-c", csv.toString(), "-o", outputName, "-z"});
+
+            assertTrue(Files.isRegularFile(output.resolve("item_1/dublin_core.xml")));
+            try (ZipFile zip = new ZipFile(archive.toFile())) {
+                assertNotNull(zip.getEntry(outputName + "/item_1/dublin_core.xml"));
+            }
+        } finally {
+            Files.deleteIfExists(archive);
+            FileUtils.deleteDirectory(output.toFile());
+        }
+    }
+    
     private void generateSampleAndAssertCreated(SAFPackage safPackageInstance,  Path outputDirectory) {
         String sampleCSV = Paths.get("src", "sample_data", "AAA_batch-metadata.csv").toAbsolutePath().toString();
         try {
